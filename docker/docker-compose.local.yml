@@ -1,0 +1,58 @@
+services:
+  pg:
+    image: postgres:18.1-alpine
+    container_name: fastify-boilerplate-pg
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: todo
+    volumes:
+      - fastify-boilerplate-pg-data:/var/lib/postgresql/data
+    ports:
+      - 5432:5432
+    networks:
+      - fastify-boilerplate-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d todo"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: fastify-boilerplate-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+      PGADMIN_SERVER_JSON_FILE: /pgadmin4/servers.json
+    ports:
+      - 5050:80
+    networks:
+      - fastify-boilerplate-network
+    depends_on:
+      pg:
+        condition: service_healthy
+    restart: unless-stopped
+    user: root
+    entrypoint: >
+      /bin/sh -c "
+      cp /pgadmin4/pgpass_mount /pgadmin4/pgpass &&
+      chmod 600 /pgadmin4/pgpass &&
+      chown 5050:5050 /pgadmin4/pgpass &&
+      exec /entrypoint.sh
+      "
+    volumes:
+      - fastify-boilerplate-pgadmin-data:/var/lib/pgadmin
+      - ./pgadmin/servers.json:/pgadmin4/servers.json:ro
+      - ./pgadmin/pgpass:/pgadmin4/pgpass_mount:ro
+
+networks:
+  fastify-boilerplate-network:
+    driver: bridge
+
+volumes:
+  fastify-boilerplate-pg-data:
+    driver: local
+  fastify-boilerplate-pgadmin-data:
+    driver: local

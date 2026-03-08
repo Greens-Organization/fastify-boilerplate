@@ -1,0 +1,43 @@
+# Git
+.git
+.gitignore
+
+# Dependencies (instaladas no build)
+node_modules/
+
+# Build artifacts
+dist/
+api
+coverage/
+*.tgz
+
+# Environment (passado via docker-compose/env vars)
+.env
+.env.*
+
+# Tests
+__tests__/
+
+# Documentation
+docs/
+README.md
+LICENSE
+CLAUDE.md
+
+# CI/CD
+.github/
+
+# Editor configs
+.vscode/
+.zed/
+.idea/
+.prompts/
+.claude/
+
+# Docker (evita recursão)
+docker/
+*.Dockerfile
+
+# Logs
+logs/
+*.log
