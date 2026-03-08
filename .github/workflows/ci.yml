@@ -39,7 +39,7 @@ jobs:
       - name: SAST (Semgrep)
         run: |
           pip install semgrep --quiet
-          semgrep ci --config p/javascript --config p/typescript --config p/nodejs --error
+          semgrep scan --config p/javascript --config p/typescript --config p/nodejs --error
 
       - name: Tests
         run: bun run test
