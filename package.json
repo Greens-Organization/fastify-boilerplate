@@ -25,6 +25,7 @@
     "db:migrate:status": "bunx knex migrate:status --knexfile src/infra/db/knexfile.ts",
     "db:seed:make": "bunx knex seed:make --knexfile src/infra/db/knexfile.ts",
     "db:seed:run": "bunx knex seed:run --knexfile src/infra/db/knexfile.ts",
+    "clean": "git clean -xdf .cache coverage dist api node_modules",
     "prepare": "husky"
   },
   "keywords": [

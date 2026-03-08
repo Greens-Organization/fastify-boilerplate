@@ -1,7 +1,6 @@
 import type { FastifyPluginAsync } from 'fastify'
 import { env } from '@/core/env'
 import { makeUserService } from '@/core/services'
-import { CONSTANTS } from '@/infra/common/constants'
 import { httpCheckRoute } from './check/http-post'
 import { createUserRoutes } from './user'
 
@@ -12,10 +11,9 @@ export const v1Routes: FastifyPluginAsync = async (fastify) => {
   await fastify.register(import('@scalar/fastify-api-reference'), {
     routePrefix: '/',
     configuration: {
-      url: `${CONSTANTS.API_REST_V1}/openapi`,
       servers: [
         {
-          url: `http://localhost:${env.PORT}${CONSTANTS.API_REST_V1}`,
+          url: `http://localhost:${env.PORT}`,
           description: 'Dev server'
         }
       ],
