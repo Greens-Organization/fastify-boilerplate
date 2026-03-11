@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Stack & Boilerplate — Greens Organization</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=Nunito:wght@300;400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* === THEME: SWISS MODERN === */
+        :root {
+            --white: #ffffff;
+            --black: #0d0d0d;
+            --red: #ff3300;
+            --gray-100: #f2f2f2;
+            --gray-400: #999999;
+            --gray-600: #555555;
+            --font-display: 'Archivo', sans-serif;
+            --font-body: 'Nunito', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --slide-padding: clamp(2rem, 5vw, 5rem);
+            --content-gap: clamp(0.6rem, 1.8vw, 1.8rem);
+            --element-gap: clamp(0.35rem, 0.9vw, 0.9rem);
+            --title-size: clamp(2.5rem, 8vw, 7rem);
+            --h2-size: clamp(1.4rem, 3.8vw, 3.2rem);
+            --h3-size: clamp(1rem, 2.3vw, 1.8rem);
+            --body-size: clamp(0.78rem, 1.35vw, 1.05rem);
+            --small-size: clamp(0.62rem, 0.95vw, 0.82rem);
+            --mono-size: clamp(0.65rem, 1.1vw, 0.92rem);
+            --section-num: clamp(4rem, 11vw, 9rem);
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+            --dur-normal: 0.7s;
+            --dur-slow: 1s;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--black);
+            color: var(--white);
+        }
+
+        /* === VIEWPORT BASE (mandatory) === */
+        html, body { height: 100%; overflow-x: hidden; }
+        html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+
+        .slide {
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            max-height: 100%;
+            overflow: hidden;
+            padding: var(--slide-padding);
+        }
+
+        @media (max-height: 700px) {
+            :root {
+                --slide-padding: clamp(0.75rem, 3vw, 2rem);
+                --content-gap: clamp(0.35rem, 1.2vw, 0.9rem);
+                --title-size: clamp(1.6rem, 5.5vw, 3.5rem);
+                --h2-size: clamp(1.1rem, 2.8vw, 2.2rem);
+                --section-num: clamp(2.5rem, 7vw, 5rem);
+            }
+        }
+        @media (max-height: 600px) {
+            :root {
+                --slide-padding: clamp(0.5rem, 2vw, 1.2rem);
+                --content-gap: clamp(0.25rem, 0.8vw, 0.6rem);
+                --body-size: clamp(0.65rem, 1.1vw, 0.88rem);
+            }
+            .nav-dots, .decorative { display: none; }
+        }
+        @media (max-height: 500px) {
+            :root {
+                --title-size: clamp(1rem, 3.5vw, 1.5rem);
+                --h2-size: clamp(0.9rem, 2.2vw, 1.2rem);
+            }
+        }
+        @media (max-width: 600px) {
+            :root { --title-size: clamp(1.5rem, 9vw, 3rem); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.2s !important;
+            }
+            html { scroll-behavior: auto; }
+        }
+
+        /* === GRID BACKGROUNDS === */
+        .grid-light {
+            background-color: var(--white);
+            background-image:
+                linear-gradient(rgba(0,0,0,0.055) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,0,0,0.055) 1px, transparent 1px);
+            background-size: clamp(32px, 5vw, 56px) clamp(32px, 5vw, 56px);
+        }
+        .grid-dark {
+            background-color: var(--black);
+            background-image:
+                linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+            background-size: clamp(32px, 5vw, 56px) clamp(32px, 5vw, 56px);
+        }
+
+        /* === ANIMATIONS === */
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity var(--dur-normal) var(--ease-out-expo),
+                        transform var(--dur-normal) var(--ease-out-expo);
+        }
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-36px);
+            transition: opacity var(--dur-normal) var(--ease-out-expo),
+                        transform var(--dur-normal) var(--ease-out-expo);
+        }
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.88);
+            transition: opacity var(--dur-slow) var(--ease-out-expo),
+                        transform var(--dur-slow) var(--ease-out-expo);
+        }
+        .slide.visible .reveal,
+        .slide.visible .reveal-left,
+        .slide.visible .reveal-scale { opacity: 1; transform: none; }
+
+        /* === PROGRESS BAR === */
+        .progress-bar {
+            position: fixed; top: 0; left: 0;
+            height: 3px; background: var(--red); width: 0%;
+            transition: width 0.3s var(--ease-in-out); z-index: 1000;
+        }
+
+        /* === NAV DOTS === */
+        .nav-dots {
+            position: fixed;
+            right: clamp(0.75rem, 1.8vw, 1.4rem);
+            top: 50%; transform: translateY(-50%);
+            display: flex; flex-direction: column;
+            gap: clamp(0.35rem, 0.7vh, 0.7rem);
+            z-index: 100; list-style: none;
+        }
+        .nav-dot {
+            width: 5px; height: 5px; border-radius: 50%;
+            background: rgba(128,128,128,0.35);
+            cursor: pointer; transition: all 0.3s ease;
+        }
+        .nav-dot.active { background: var(--red); transform: scale(1.6); }
+
+        /* === SHARED COMPONENTS === */
+        .slide-num {
+            position: absolute;
+            top: var(--slide-padding); right: var(--slide-padding);
+            font-family: var(--font-mono); font-size: var(--small-size);
+            font-weight: 700; letter-spacing: 0.12em; opacity: 0.28;
+        }
+        .section-num {
+            font-family: var(--font-display); font-size: var(--section-num);
+            font-weight: 900; color: var(--red); line-height: 1; user-select: none;
+        }
+        .tag {
+            display: inline-block;
+            font-family: var(--font-mono); font-size: var(--small-size);
+            font-weight: 700; padding: 0.22em 0.6em;
+            border: 1.5px solid currentColor;
+            letter-spacing: 0.09em; text-transform: uppercase;
+        }
+        .tag-red { color: var(--red); border-color: var(--red); }
+        .tag-black { color: var(--black); border-color: rgba(0,0,0,0.4); }
+        .tag-ghost { color: rgba(255,255,255,0.5); border-color: rgba(255,255,255,0.3); }
+        .red-bar-v {
+            position: absolute; right: 0; top: 0;
+            width: clamp(6px, 0.9vw, 12px); height: 100%;
+            background: var(--red);
+        }
+        .red-line { width: clamp(36px, 5.5vw, 72px); height: 3px; background: var(--red); }
+        .divider { width: 100%; height: 1px; background: currentColor; opacity: 0.12; }
+
+        /* === TYPOGRAPHY CLASSES === */
+        .display { font-family: var(--font-display); font-size: var(--title-size); font-weight: 900; line-height: 0.91; letter-spacing: -0.02em; }
+        .h2 { font-family: var(--font-display); font-size: var(--h2-size); font-weight: 800; line-height: 1.05; letter-spacing: -0.01em; }
+        .h3 { font-family: var(--font-display); font-size: var(--h3-size); font-weight: 700; line-height: 1.2; }
+        .body { font-family: var(--font-body); font-size: var(--body-size); line-height: 1.6; }
+        .mono { font-family: var(--font-mono); font-size: var(--mono-size); }
+
+        /* ================================================
+           SLIDE 1 — TÍTULO
+           ================================================ */
+        .s-title { background: var(--white); }
+        .s-title .slide-content { justify-content: space-between; }
+        .s-title .org-tag {
+            font-family: var(--font-mono); font-size: var(--small-size);
+            font-weight: 700; color: var(--red); letter-spacing: 0.16em; text-transform: uppercase;
+        }
+        .s-title .slash { color: var(--red); display: block; line-height: 0.82; }
+        .s-title .date-tag {
+            font-family: var(--font-mono); font-size: var(--small-size);
+            color: var(--gray-600); letter-spacing: 0.06em;
+        }
+        .s-title .arrow { font-family: var(--font-display); font-size: clamp(1.8rem, 4.5vw, 4.5rem); font-weight: 900; color: var(--black); }
+
+        /* ================================================
+           SLIDE 2 — POR QUE
+           ================================================ */
+        .s-why .inner {
+            flex: 1; display: grid;
+            grid-template-columns: auto 1fr;
+            gap: clamp(2rem, 4.5vw, 6rem);
+            align-items: start;
+            overflow: hidden;
+            padding: var(--slide-padding);
+        }
+        .s-why .left { display: flex; flex-direction: column; gap: 0.5rem; }
+        .s-why .right { display: flex; flex-direction: column; gap: var(--content-gap); justify-content: center; height: 100%; }
+        .s-why .pain {
+            padding: clamp(0.6rem, 1.2vw, 1.1rem);
+            border-left: 3px solid rgba(255,255,255,0.08);
+            display: flex; flex-direction: column; gap: 0.35em;
+            transition: border-color 0.3s ease;
+        }
+        .s-why .pain:hover { border-left-color: var(--red); }
+        .s-why .pain-label {
+            font-family: var(--font-mono); font-size: var(--small-size);
+            color: var(--red); letter-spacing: 0.1em; text-transform: uppercase;
+        }
+
+        /* ================================================
+           SLIDE 3 — ARQUITETURA
+           ================================================ */
+        .s-arch .flow { display: flex; flex-direction: column; gap: clamp(0.28rem, 0.7vh, 0.7rem); margin-top: var(--content-gap); }
+        .s-arch .flow-step { display: flex; align-items: center; gap: clamp(0.5rem, 1.2vw, 1.2rem); }
+        .s-arch .fbox {
+            font-family: var(--font-display);
+            font-size: clamp(0.62rem, 1.25vw, 1rem); font-weight: 800;
+            padding: clamp(0.35rem, 0.7vw, 0.7rem) clamp(0.7rem, 1.3vw, 1.3rem);
+            min-width: clamp(75px, 13vw, 135px); text-align: center; letter-spacing: 0.02em;
+        }
+        .fbox-dark { background: var(--black); color: var(--white); }
+        .fbox-red { background: var(--red); color: var(--white); }
+        .fbox-light { background: var(--gray-100); color: var(--black); border: 1.5px solid rgba(0,0,0,0.1); }
+        .s-arch .farrow { font-family: var(--font-mono); font-size: var(--small-size); color: var(--gray-400); }
+        .s-arch .fdesc { font-family: var(--font-body); font-size: var(--small-size); color: var(--gray-600); flex: 1; }
+
+        /* ================================================
+           SLIDE 4 — STACK
+           ================================================ */
+        .s-stack .grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: clamp(0.5rem, 1.3vw, 1.3rem); margin-top: var(--content-gap);
+        }
+        .s-stack .tech {
+            border: 1px solid rgba(255,255,255,0.07);
+            padding: clamp(0.7rem, 1.3vw, 1.3rem);
+            display: flex; flex-direction: column; gap: 0.35em;
+            transition: border-color 0.3s ease, transform 0.3s var(--ease-out-expo);
+        }
+        .s-stack .tech:hover { border-color: var(--red); transform: translateY(-2px); }
+        .s-stack .t-role { font-family: var(--font-mono); font-size: var(--small-size); color: var(--red); letter-spacing: 0.06em; }
+        .s-stack .t-name { font-family: var(--font-display); font-size: clamp(0.82rem, 1.55vw, 1.25rem); font-weight: 800; color: var(--white); }
+        .s-stack .t-desc { font-family: var(--font-body); font-size: var(--small-size); color: var(--gray-400); line-height: 1.4; margin-top: 0.15em; }
+
+        /* ================================================
+           SLIDE 5 — ESTRUTURA
+           ================================================ */
+        .s-struct .cols {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: clamp(1rem, 2.5vw, 3rem); margin-top: var(--content-gap);
+        }
+        .s-struct .col { display: flex; flex-direction: column; gap: 0.45em; }
+        .s-struct .col-head {
+            font-family: var(--font-mono); font-size: clamp(0.75rem, 1.4vw, 1.05rem);
+            font-weight: 700; color: var(--black); padding-bottom: 0.5em;
+            border-bottom: 2.5px solid var(--red);
+        }
+        .s-struct .col-items { list-style: none; display: flex; flex-direction: column; gap: 0.38em; }
+        .s-struct .col-items li {
+            font-family: var(--font-mono); font-size: var(--small-size); color: var(--gray-600);
+            padding-left: 1.1em; position: relative;
+        }
+        .s-struct .col-items li::before { content: '→'; position: absolute; left: 0; color: var(--red); }
+        .s-struct .col-desc { font-family: var(--font-body); font-size: var(--small-size); color: var(--gray-600); line-height: 1.5; margin-top: 0.4em; }
+
+        /* ================================================
+           SLIDE 6 — EITHER PATTERN
+           ================================================ */
+        .s-either .inner {
+            flex: 1; display: grid; grid-template-columns: 1fr 1fr;
+            gap: clamp(1.5rem, 4vw, 5rem); align-items: center;
+            overflow: hidden; padding: var(--slide-padding);
+        }
+        .s-either .txt { display: flex; flex-direction: column; gap: var(--element-gap); }
+        .s-either .code-block {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-left: 3px solid var(--red);
+            padding: clamp(0.9rem, 1.8vw, 1.8rem);
+            font-family: var(--font-mono); font-size: var(--mono-size);
+            color: var(--white); line-height: 1.75; overflow: hidden;
+            white-space: pre;
+        }
+        .kw { color: #ff7043; }
+        .tp { color: #80cbc4; }
+        .fn { color: #fff176; }
+        .cm { color: rgba(255,255,255,0.32); }
+        .st { color: #a5d6a7; }
+        .nu { color: #ce93d8; }
+        .s-either .blist { list-style: none; display: flex; flex-direction: column; gap: clamp(0.4rem, 0.9vh, 0.9rem); margin-top: var(--content-gap); }
+        .s-either .blist li {
+            font-family: var(--font-body); font-size: var(--body-size);
+            color: rgba(255,255,255,0.75); display: flex; gap: 0.7em; align-items: flex-start;
+        }
+        .s-either .blist li::before { content: '▸'; color: var(--red); flex-shrink: 0; margin-top: 0.1em; }
+
+        /* ================================================
+           SLIDE 7 — QUALIDADE
+           ================================================ */
+        .s-quality .qgrid {
+            display: grid; grid-template-columns: repeat(2, 1fr);
+            gap: clamp(0.7rem, 1.4vw, 1.4rem); margin-top: var(--content-gap);
+        }
+        .s-quality .qitem {
+            background: var(--gray-100);
+            padding: clamp(0.7rem, 1.4vw, 1.4rem);
+            display: flex; flex-direction: column; gap: 0.35em;
+        }
+        .s-quality .q-tool { font-family: var(--font-display); font-size: clamp(0.88rem, 1.7vw, 1.35rem); font-weight: 800; color: var(--black); }
+        .s-quality .q-role { font-family: var(--font-mono); font-size: var(--small-size); color: var(--red); letter-spacing: 0.06em; }
+        .s-quality .q-desc { font-family: var(--font-body); font-size: var(--small-size); color: var(--gray-600); line-height: 1.4; }
+
+        /* ================================================
+           SLIDE 8 — RUNTIMES
+           ================================================ */
+        .s-rt .inner {
+            flex: 1; display: grid; grid-template-columns: 1fr 1fr;
+            gap: clamp(1rem, 3vw, 4rem); align-items: center;
+            padding: var(--slide-padding); overflow: hidden;
+        }
+        .s-rt .rt-intro { display: flex; flex-direction: column; gap: var(--element-gap); }
+        .s-rt .rt-cards { display: flex; flex-direction: column; gap: clamp(0.5rem, 1.2vh, 1.2rem); }
+        .s-rt .rt-card {
+            border: 1px solid rgba(255,255,255,0.09);
+            padding: clamp(0.8rem, 1.6vw, 1.6rem);
+            display: flex; flex-direction: column; gap: clamp(0.3rem, 0.6vh, 0.6rem);
+        }
+        .s-rt .rt-card.hi { border-color: var(--red); background: rgba(255,51,0,0.04); }
+        .s-rt .rt-name { font-family: var(--font-display); font-size: clamp(1.4rem, 3vw, 2.8rem); font-weight: 900; color: var(--white); }
+        .s-rt .rt-card.hi .rt-name { color: var(--red); }
+        .s-rt .stat { display: flex; align-items: baseline; gap: 0.5em; }
+        .s-rt .sv { font-family: var(--font-display); font-size: clamp(1.1rem, 2.2vw, 1.8rem); font-weight: 800; color: var(--white); }
+        .s-rt .sl { font-family: var(--font-mono); font-size: var(--small-size); color: var(--gray-400); }
+        .s-rt .rf { list-style: none; display: flex; flex-direction: column; gap: 0.25em; }
+        .s-rt .rf li { font-family: var(--font-body); font-size: var(--small-size); color: rgba(255,255,255,0.55); padding-left: 1em; position: relative; }
+        .s-rt .rf li::before { content: '·'; position: absolute; left: 0; color: var(--red); }
+
+        /* ================================================
+           SLIDE 9 — CI/CD
+           ================================================ */
+        .s-cicd .pipeline { display: flex; flex-direction: column; gap: clamp(0.4rem, 0.8vh, 0.8rem); margin-top: var(--content-gap); }
+        .s-cicd .pl-row { display: flex; align-items: center; gap: clamp(0.5rem, 1vw, 1rem); }
+        .s-cicd .pl-label {
+            font-family: var(--font-mono); font-size: var(--small-size);
+            color: var(--gray-600); width: clamp(55px, 9vw, 95px); flex-shrink: 0;
+            letter-spacing: 0.06em; text-transform: uppercase;
+        }
+        .s-cicd .pl-steps { display: flex; align-items: center; gap: clamp(0.25rem, 0.5vw, 0.5rem); overflow: hidden; }
+        .s-cicd .ps {
+            font-family: var(--font-display); font-size: clamp(0.6rem, 1.1vw, 0.88rem);
+            font-weight: 700; padding: clamp(0.18rem, 0.35vw, 0.35rem) clamp(0.35rem, 0.7vw, 0.7rem);
+            background: var(--black); color: var(--white); white-space: nowrap;
+        }
+        .s-cicd .ps.r { background: var(--red); }
+        .s-cicd .pa { font-family: var(--font-mono); font-size: var(--small-size); color: var(--gray-400); flex-shrink: 0; }
+        .s-cicd .extra { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1rem, 2vw, 2rem); margin-top: var(--content-gap); }
+        .s-cicd .extra-item { display: flex; flex-direction: column; gap: 0.3em; }
+        .s-cicd .ei-title { font-family: var(--font-display); font-size: clamp(0.82rem, 1.4vw, 1.05rem); font-weight: 800; color: var(--black); }
+        .s-cicd .ei-desc { font-family: var(--font-body); font-size: var(--small-size); color: var(--gray-600); line-height: 1.4; }
+
+        /* ================================================
+           SLIDE 10 — COMO COMEÇAR
+           ================================================ */
+        .s-start .steps { display: flex; flex-direction: column; gap: clamp(0.6rem, 1.3vh, 1.3rem); margin-top: var(--content-gap); }
+        .s-start .step { display: flex; align-items: flex-start; gap: clamp(0.9rem, 1.8vw, 2.2rem); }
+        .s-start .sn {
+            font-family: var(--font-display); font-size: clamp(1.4rem, 2.8vw, 2.3rem);
+            font-weight: 900; color: var(--red); line-height: 1;
+            width: clamp(38px, 3.8vw, 58px); flex-shrink: 0;
+        }
+        .s-start .sc { display: flex; flex-direction: column; gap: 0.28em; flex: 1; }
+        .s-start .st-title { font-family: var(--font-display); font-size: clamp(0.88rem, 1.7vw, 1.35rem); font-weight: 800; color: var(--white); }
+        .s-start .st-cmd {
+            font-family: var(--font-mono); font-size: var(--mono-size);
+            color: rgba(255,255,255,0.48); background: rgba(255,255,255,0.04);
+            padding: 0.38em 0.8em; border-left: 2px solid var(--red);
+        }
+
+        /* ================================================
+           SLIDE 11 — FECHAMENTO
+           ================================================ */
+        .s-close { background: var(--red); }
+        .s-close .slide-content { justify-content: center; }
+        .s-close .ct { font-family: var(--font-display); font-size: clamp(2rem, 7vw, 6.5rem); font-weight: 900; color: var(--white); line-height: 0.9; letter-spacing: -0.02em; }
+        .s-close .cs { font-family: var(--font-body); font-size: var(--body-size); color: rgba(255,255,255,0.72); margin-top: clamp(0.9rem, 1.8vh, 1.8rem); }
+        .s-close .cl { width: clamp(36px, 5.5vw, 70px); height: 3px; background: rgba(255,255,255,0.38); margin-top: clamp(0.9rem, 1.8vh, 1.8rem); }
+        .s-close .links { display: flex; flex-direction: column; gap: 0.28em; margin-top: clamp(1.2rem, 2.4vh, 2.4rem); }
+        .s-close .li { font-family: var(--font-mono); font-size: var(--small-size); color: rgba(255,255,255,0.55); letter-spacing: 0.05em; }
+        .s-close .li span { color: var(--white); }
+
+        /* === INLINE EDIT CONTROLS === */
+        .edit-hotzone { position: fixed; top: 0; left: 0; width: 80px; height: 80px; z-index: 10000; cursor: pointer; }
+        .edit-toggle {
+            position: fixed; top: 1rem; left: 1rem;
+            background: var(--black); color: var(--white);
+            border: 1.5px solid rgba(255,255,255,0.18);
+            font-size: 0.8rem; padding: 0.32rem 0.72rem;
+            font-family: var(--font-mono); cursor: pointer;
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.3s ease; z-index: 10001;
+            letter-spacing: 0.06em;
+        }
+        .edit-toggle.show, .edit-toggle.active { opacity: 1; pointer-events: auto; }
+        .edit-toggle.active { background: var(--red); border-color: var(--red); }
+        .edit-banner {
+            position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%);
+            background: var(--black); color: var(--white);
+            font-family: var(--font-mono); font-size: 0.72rem;
+            padding: 0.38rem 1rem; border: 1px solid rgba(255,255,255,0.1);
+            opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+            z-index: 9999; letter-spacing: 0.05em; white-space: nowrap;
+        }
+        .edit-banner.show { opacity: 1; }
+        [contenteditable="true"] { outline: 1.5px dashed var(--red); outline-offset: 2px; cursor: text; }
+    </style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+<nav class="nav-dots" id="navDots" aria-label="Navegação"></nav>
+<div class="edit-hotzone" id="editHotzone"></div>
+<button class="edit-toggle" id="editToggle" title="Modo edição (E)">✏ EDITAR</button>
+<div class="edit-banner" id="editBanner">MODO EDIÇÃO · Clique em qualquer texto · Ctrl+S salva · E sai</div>
+
+<!-- ================================================
+     SLIDE 1 — TÍTULO
+     ================================================ -->
+<section class="slide s-title grid-light" data-slide="1" aria-label="Título">
+    <div class="slide-content" style="justify-content:space-between;">
+        <div style="display:flex;flex-direction:column;gap:clamp(0.5rem,1.4vh,1.4rem);">
+            <div class="org-tag reveal">GREENS ORGANIZATION</div>
+            <div class="red-line reveal"></div>
+            <h1 class="display reveal" style="color:var(--black);">
+                NOVA<br>
+                <span class="slash">/</span>
+                STACK
+            </h1>
+        </div>
+        <div>
+            <p class="h3 reveal" style="color:var(--gray-600);font-weight:400;margin-bottom:clamp(0.5rem,1.2vh,1.2rem);">
+                Fastify Boilerplate — A fundação padrão para novos serviços
+            </p>
+            <div class="divider" style="color:var(--black);margin-bottom:clamp(0.5rem,1.2vh,1.2rem);"></div>
+            <div class="reveal" style="display:flex;justify-content:space-between;align-items:flex-end;">
+                <span class="date-tag" style="font-family:var(--font-mono);font-size:var(--small-size);color:var(--gray-600);letter-spacing:0.06em;">11 MAR 2026 · PITCH TÉCNICO</span>
+                <span class="arrow" style="font-family:var(--font-display);font-size:clamp(1.8rem,4.5vw,4.5rem);font-weight:900;color:var(--black);">→</span>
+            </div>
+        </div>
+    </div>
+    <div class="red-bar-v"></div>
+    <span class="slide-num" style="color:var(--black);">01 / 11</span>
+</section>
+
+<!-- ================================================
+     SLIDE 2 — POR QUE MUDAR
+     ================================================ -->
+<section class="slide s-why grid-dark" data-slide="2" aria-label="Por que mudar">
+    <div class="inner">
+        <div class="left">
+            <div class="section-num reveal-scale" style="transition-delay:0.05s">01</div>
+            <div class="tag tag-red reveal" style="transition-delay:0.15s">CONTEXTO</div>
+        </div>
+        <div class="right">
+            <h2 class="h2 reveal" style="color:var(--white);">Por que precisamos<br>de um boilerplate?</h2>
+            <div class="pain reveal" style="transition-delay:0.12s">
+                <span class="pain-label">problema 01</span>
+                <p class="body" style="color:rgba(255,255,255,0.78);">Projetos sem padrão geram inconsistências entre times e dificultam o onboarding de novos devs.</p>
+            </div>
+            <div class="pain reveal" style="transition-delay:0.22s">
+                <span class="pain-label">problema 02</span>
+                <p class="body" style="color:rgba(255,255,255,0.78);">Setup repetitivo a cada novo serviço: lint, CI, testes, segurança e Docker configurados do zero toda vez.</p>
+            </div>
+            <div class="pain reveal" style="transition-delay:0.32s">
+                <span class="pain-label">problema 03</span>
+                <p class="body" style="color:rgba(255,255,255,0.78);">Boas práticas de segurança, error handling e conventional commits ficam de fora nos projetos "rápidos".</p>
+            </div>
+        </div>
+    </div>
+    <span class="slide-num">02 / 11</span>
+</section>
+
+<!-- ================================================
+     SLIDE 3 — ARQUITETURA
+     ================================================ -->
+<section class="slide s-arch grid-light" data-slide="3" aria-label="Arquitetura">
+    <div class="slide-content">
+        <div class="tag tag-black reveal">02 · ARQUITETURA</div>
+        <h2 class="h2 reveal" style="color:var(--black);margin-top:0.45em;">Fluxo de camadas</h2>
+        <p class="body reveal" style="color:var(--gray-600);max-width:58ch;">Separação pragmática sem a complexidade do DDD. Cada camada tem uma responsabilidade clara e não ultrapassa seus limites.</p>
+        <div class="flow reveal" style="transition-delay:0.18s">
+            <div class="flow-step">
+                <div class="fbox fbox-red">CLIENT</div>
+                <span class="farrow">──▶</span>
+                <span class="fdesc">Requisição HTTP chega ao servidor Fastify</span>
+            </div>
+            <div class="flow-step">
+                <div class="fbox fbox-dark">ROUTE</div>
+                <span class="farrow">──▶</span>
+                <span class="fdesc">Mapeamento de endpoint + validação Zod na entrada</span>
+            </div>
+            <div class="flow-step">
+                <div class="fbox fbox-light">HANDLER</div>
+                <span class="farrow">──▶</span>
+                <span class="fdesc">Orquestra a requisição e formata a resposta HTTP</span>
+            </div>
+            <div class="flow-step">
+                <div class="fbox fbox-dark">SERVICE</div>
+                <span class="farrow">──▶</span>
+                <span class="fdesc">Lógica de negócio — retorna <code style="font-family:var(--font-mono);font-size:0.88em;background:rgba(0,0,0,0.07);padding:0.08em 0.35em;">Either&lt;AppError, T&gt;</code></span>
+            </div>
+            <div class="flow-step">
+                <div class="fbox fbox-light">REPOSITORY</div>
+                <span class="farrow">──▶</span>
+                <span class="fdesc">Acesso ao banco via Knex — zero lógica de negócio</span>
+            </div>
+            <div class="flow-step">
+                <div class="fbox fbox-red">POSTGRESQL</div>
+                <span class="farrow">──▶</span>
+                <span class="fdesc">Persistência · versão 16+ · migrations controladas</span>
+            </div>
+        </div>
+    </div>
+    <span class="slide-num" style="color:var(--black);">03 / 11</span>
+</section>
+
+<!-- ================================================
+     SLIDE 4 — STACK TECNOLÓGICA
+     ================================================ -->
+<section class="slide s-stack grid-dark" data-slide="4" aria-label="Stack">
+    <div class="slide-content">
+        <div class="tag tag-red reveal">03 · STACK</div>
+        <h2 class="h2 reveal" style="color:var(--white);margin-top:0.45em;">Tecnologias escolhidas</h2>
+        <div class="grid reveal" style="transition-delay:0.14s">
+            <div class="tech">
+                <div class="t-role">FRAMEWORK</div>
+                <div class="t-name">Fastify</div>
+                <div class="t-desc">Alta performance, schema-first, plugin ecosystem maduro</div>
+            </div>
+            <div class="tech">
+                <div class="t-role">LINGUAGEM</div>
+                <div class="t-name">TypeScript</div>
+                <div class="t-desc">Strict mode ativo — tipos como contrato, não decoração</div>
+            </div>
+            <div class="tech">
+                <div class="t-role">RUNTIME</div>
+                <div class="t-name">Bun / Node.js</div>
+                <div class="t-desc">Dual runtime: Bun para máxima velocidade, Node ≥22 como fallback</div>
+            </div>
+            <div class="tech">
+                <div class="t-role">VALIDAÇÃO</div>
+                <div class="t-name">Zod</div>
+                <div class="t-desc">Schemas TypeScript-first validando na borda da aplicação</div>
+            </div>
+            <div class="tech">
+                <div class="t-role">BANCO</div>
+                <div class="t-name">PostgreSQL + Knex</div>
+                <div class="t-desc">PG 16+ com query builder tipado e migrations versionadas</div>
+            </div>
+            <div class="tech">
+                <div class="t-role">TESTES & HTTP</div>
+                <div class="t-name">Vitest + Ky</div>
+                <div class="t-desc">Test runner moderno + HTTP client para testes de integração</div>
+            </div>
+        </div>
+    </div>
+    <span class="slide-num">04 / 11</span>
+</section>
+
+<!-- ================================================
+     SLIDE 5 — ESTRUTURA DE PASTAS
+     ================================================ -->
+<section class="slide s-struct grid-light" data-slide="5" aria-label="Estrutura">
+    <div class="slide-content">
+        <div class="tag tag-black reveal">04 · ESTRUTURA</div>
+        <h2 class="h2 reveal" style="color:var(--black);margin-top:0.45em;">Organização do código</h2>
+        <p class="body reveal" style="color:var(--gray-600);max-width:55ch;">Três módulos de alto nível com responsabilidades bem definidas. Sem cross-contamination entre camadas.</p>
+        <div class="cols reveal" style="transition-delay:0.18s">
+            <div class="col">
+                <div class="col-head">src/core/</div>
+                <ul class="col-items">
+                    <li>errors/</li>
+                    <li>services/</li>
+                    <li>repositories/</li>
+                    <li>types/</li>
+                </ul>
+                <p class="col-desc">Lógica de domínio pura. Sem dependências de framework ou infra.</p>
+            </div>
+            <div class="col">
+                <div class="col-head">src/infra/</div>
+                <ul class="col-items">
+                    <li>database/</li>
+                    <li>logging/</li>
+                    <li>providers/</li>
+                </ul>
+                <p class="col-desc">Implementações concretas. Knex, Pino e demais integrações externas.</p>
+            </div>
+            <div class="col">
+                <div class="col-head">src/main/</div>
+                <ul class="col-items">
+                    <li>routes/</li>
+                    <li>handlers/</li>
+                    <li>middleware/</li>
+                    <li>bootstrap.ts</li>
+                </ul>
+                <p class="col-desc">Ponto de entrada. Roteamento, middlewares e inicialização do servidor.</p>
+            </div>
+        </div>
+    </div>
+    <span class="slide-num" style="color:var(--black);">05 / 11</span>
+</section>
+
+<!-- ================================================
+     SLIDE 6 — EITHER PATTERN
+     ================================================ -->
+<section class="slide s-either grid-dark" data-slide="6" aria-label="Either Pattern">
+    <div class="inner">
+        <div class="txt">
+            <div class="tag tag-red reveal">05 · ERRORS</div>
+            <h2 class="h2 reveal" style="color:var(--white);margin-top:0.45em;">Erros como<br>valores tipados</h2>
+            <p class="body reveal" style="color:rgba(255,255,255,0.6);margin-top:0.4em;">
+                Sem <code style="font-family:var(--font-mono);font-size:0.88em;color:var(--red);">try/catch</code> espalhados pelo código. O tipo de retorno força o tratamento do erro em todo call site.
+            </p>
+            <ul class="blist">
+                <li class="reveal" style="transition-delay:0.18s">Erro nunca passa despercebido — TypeScript exige tratamento</li>
+                <li class="reveal" style="transition-delay:0.26s">Mensagens padronizadas com <code style="font-family:var(--font-mono);font-size:0.88em;color:var(--red);">AppError</code></li>
+                <li class="reveal" style="transition-delay:0.34s">Handlers formatam a resposta HTTP a partir do tipo de erro</li>
+                <li class="reveal" style="transition-delay:0.42s">Totalmente testável sem mocking de exceções</li>
+            </ul>
+        </div>
+        <div class="code-block reveal" style="transition-delay:0.1s"><span class="cm">// Service retorna Either, nunca lança</span>
+<span class="kw">async function</span> <span class="fn">createUser</span>(
+  data: <span class="tp">CreateUserInput</span>
+): <span class="tp">Promise</span>&lt;<span class="tp">Either</span>&lt;<span class="tp">AppError</span>, <span class="tp">User</span>&gt;&gt; {
+
+  <span class="kw">const</span> exists = <span class="kw">await</span> repo.<span class="fn">findByEmail</span>(data.email)
+  <span class="kw">if</span> (exists) {
+    <span class="kw">return</span> <span class="fn">left</span>(<span class="kw">new</span> <span class="tp">AppError</span>(<span class="st">'EMAIL_TAKEN'</span>, <span class="nu">409</span>))
+  }
+
+  <span class="kw">const</span> user = <span class="kw">await</span> repo.<span class="fn">create</span>(data)
+  <span class="kw">return</span> <span class="fn">right</span>(user)
+}
+
+<span class="cm">// Handler trata o Either explicitamente</span>
+<span class="kw">if</span> (<span class="fn">isLeft</span>(result)) {
+  <span class="kw">return</span> reply
+    .<span class="fn">status</span>(result.left.status)
+    .<span class="fn">send</span>(result.left.<span class="fn">toJSON</span>())
+}</div>
+    </div>
+    <span class="slide-num">06 / 11</span>
+</section>
+
+<!-- ================================================
+     SLIDE 7 — QUALIDADE E SEGURANÇA
+     ================================================ -->
+<section class="slide s-quality grid-light" data-slide="7" aria-label="Qualidade">
+    <div class="slide-content">
+        <div class="tag tag-black reveal">06 · QUALIDADE</div>
+        <h2 class="h2 reveal" style="color:var(--black);margin-top:0.45em;">Guardrails automáticos</h2>
+        <div class="qgrid reveal" style="transition-delay:0.14s">
+            <div class="qitem">
+                <div class="q-tool">Biome</div>
+                <div class="q-role">LINTER + FORMATTER</div>
+                <div class="q-desc">Substitui ESLint + Prettier. Rápido, zero config, opinativo. Roda no pre-commit via Husky.</div>
+            </div>
+            <div class="qitem">
+                <div class="q-tool">Vitest</div>
+                <div class="q-role">TESTES UNITÁRIOS & INTEGRAÇÃO</div>
+                <div class="q-desc">Cobertura completa exigida antes de todo push. Integrado com Ky para testes de HTTP end-to-end.</div>
+            </div>
+            <div class="qitem">
+                <div class="q-tool">Semgrep SAST</div>
+                <div class="q-role">ANÁLISE DE SEGURANÇA ESTÁTICA</div>
+                <div class="q-desc">Detecta vulnerabilidades automaticamente no CI. Código inseguro não chega em main.</div>
+            </div>
+            <div class="qitem">
+                <div class="q-tool">Husky + GH Actions</div>
+                <div class="q-role">CI/CD LOCAL + REMOTO</div>
+                <div class="q-desc">Hooks locais bloqueiam antes do push. Pipeline remoto garante qualidade antes de todo merge.</div>
+            </div>
+        </div>
+    </div>
+    <span class="slide-num" style="color:var(--black);">07 / 11</span>
+</section>
+
+<!-- ================================================
+     SLIDE 8 — DUAL RUNTIME
+     ================================================ -->
+<section class="slide s-rt grid-dark" data-slide="8" aria-label="Dual Runtime">
+    <div class="inner">
+        <div class="rt-intro">
+            <div class="tag tag-red reveal">07 · DEPLOY</div>
+            <h2 class="h2 reveal" style="color:var(--white);margin-top:0.45em;">Dual Runtime<br>Support</h2>
+            <p class="body reveal" style="color:rgba(255,255,255,0.58);margin-top:0.4em;">
+                Escolha o runtime que faz mais sentido pro ambiente. O código-fonte é idêntico nos dois casos.
+            </p>
+        </div>
+        <div class="rt-cards">
+            <div class="rt-card hi reveal" style="transition-delay:0.1s">
+                <div class="rt-name">BUN</div>
+                <div class="stat">
+                    <span class="sv">~133</span>
+                    <span class="sl">MB · imagem Docker Distroless</span>
+                </div>
+                <ul class="rf">
+                    <li>Hot reload nativo sem configuração</li>
+                    <li>Performance superior em I/O</li>
+                    <li>Imagem menor e mais segura</li>
+                </ul>
+            </div>
+            <div class="rt-card reveal" style="transition-delay:0.2s">
+                <div class="rt-name">NODE.JS</div>
+                <div class="stat">
+                    <span class="sv">~192</span>
+                    <span class="sl">MB · imagem Docker Alpine</span>
+                </div>
+                <ul class="rf">
+                    <li>Node ≥22 com tsx para dev</li>
+                    <li>Compatibilidade máxima com o ecossistema</li>
+                    <li>Fallback estável e bem testado</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <span class="slide-num">08 / 11</span>
+</section>
+
+<!-- ================================================
+     SLIDE 9 — CI/CD E GIT FLOW
+     ================================================ -->
+<section class="slide s-cicd grid-light" data-slide="9" aria-label="CI/CD">
+    <div class="slide-content">
+        <div class="tag tag-black reveal">08 · FLUXO</div>
+        <h2 class="h2 reveal" style="color:var(--black);margin-top:0.45em;">Pipeline & Git Flow</h2>
+        <div class="pipeline reveal" style="transition-delay:0.14s">
+            <p class="body" style="color:var(--gray-600);margin-bottom:var(--element-gap);">Toda mudança passa por duas camadas de verificação automática:</p>
+            <div class="pl-row">
+                <span class="pl-label">LOCAL</span>
+                <div class="pl-steps">
+                    <div class="ps">git commit</div>
+                    <span class="pa">→</span>
+                    <div class="ps r">Husky</div>
+                    <span class="pa">→</span>
+                    <div class="ps">Biome</div>
+                    <span class="pa">→</span>
+                    <div class="ps">TypeScript</div>
+                    <span class="pa">→</span>
+                    <div class="ps">Vitest</div>
+                </div>
+            </div>
+            <div class="divider" style="color:var(--black);margin:clamp(0.5rem,1vh,1rem) 0;"></div>
+            <div class="pl-row">
+                <span class="pl-label">REMOTO</span>
+                <div class="pl-steps">
+                    <div class="ps">Pull Request</div>
+                    <span class="pa">→</span>
+                    <div class="ps r">GH Actions</div>
+                    <span class="pa">→</span>
+                    <div class="ps">Biome</div>
+                    <span class="pa">→</span>
+                    <div class="ps">Semgrep</div>
+                    <span class="pa">→</span>
+                    <div class="ps">Vitest</div>
+                    <span class="pa">→</span>
+                    <div class="ps">Merge</div>
+                </div>
+            </div>
+        </div>
+        <div class="extra reveal" style="transition-delay:0.24s">
+            <div class="extra-item">
+                <div class="ei-title">Git Flow</div>
+                <p class="ei-desc">Feature branches → develop → main. Ambas as branches protegidas, merge somente via PR aprovado.</p>
+            </div>
+            <div class="extra-item">
+                <div class="ei-title">Conventional Commits</div>
+                <p class="ei-desc"><code style="font-family:var(--font-mono);font-size:0.88em;">feat:</code>, <code style="font-family:var(--font-mono);font-size:0.88em;">fix:</code>, <code style="font-family:var(--font-mono);font-size:0.88em;">chore:</code> — histórico legível e changelogs automáticos gerados a partir dos commits.</p>
+            </div>
+        </div>
+    </div>
+    <span class="slide-num" style="color:var(--black);">09 / 11</span>
+</section>
+
+<!-- ================================================
+     SLIDE 10 — COMO COMEÇAR
+     ================================================ -->
+<section class="slide s-start grid-dark" data-slide="10" aria-label="Como começar">
+    <div class="slide-content">
+        <div class="tag tag-red reveal">09 · ADOÇÃO</div>
+        <h2 class="h2 reveal" style="color:var(--white);margin-top:0.45em;">Como começar hoje</h2>
+        <div class="steps">
+            <div class="step reveal" style="transition-delay:0.1s">
+                <div class="sn">01</div>
+                <div class="sc">
+                    <div class="st-title">Clone o repositório</div>
+                    <div class="st-cmd">git clone https://github.com/Greens-Organization/fastify-boilerplate</div>
+                </div>
+            </div>
+            <div class="step reveal" style="transition-delay:0.2s">
+                <div class="sn">02</div>
+                <div class="sc">
+                    <div class="st-title">Configure o ambiente</div>
+                    <div class="st-cmd">cp .env.example .env &amp;&amp; bun install &amp;&amp; bun run docker:db:up</div>
+                </div>
+            </div>
+            <div class="step reveal" style="transition-delay:0.3s">
+                <div class="sn">03</div>
+                <div class="sc">
+                    <div class="st-title">Rode as migrations e inicie</div>
+                    <div class="st-cmd">bun run db:migrate:latest &amp;&amp; bun run dev:bun</div>
+                </div>
+            </div>
+            <div class="step reveal" style="transition-delay:0.4s">
+                <div class="sn">04</div>
+                <div class="sc">
+                    <div class="st-title">Verifique que tudo passa</div>
+                    <div class="st-cmd">bun run test &amp;&amp; bun run lint</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <span class="slide-num">10 / 11</span>
+</section>
+
+<!-- ================================================
+     SLIDE 11 — FECHAMENTO
+     ================================================ -->
+<section class="slide s-close" data-slide="11" aria-label="Fechamento">
+    <div class="slide-content">
+        <div class="tag tag-ghost reveal" style="margin-bottom:clamp(0.9rem,1.8vh,1.8rem);">10 · FIM</div>
+        <h2 class="ct reveal">VAMOS<br>CONSTRUIR<br>MELHOR.</h2>
+        <p class="cs reveal">Padronização, qualidade e velocidade — desde o primeiro commit.</p>
+        <div class="cl reveal"></div>
+        <div class="links reveal" style="transition-delay:0.28s">
+            <div class="li">REPO <span>github.com/Greens-Organization/fastify-boilerplate</span></div>
+            <div class="li">STACK <span>Fastify · TypeScript · Bun · PostgreSQL · Vitest</span></div>
+            <div class="li">DATA <span>11 de Março de 2026</span></div>
+        </div>
+    </div>
+    <div style="position:absolute;bottom:0;right:0;width:38%;height:38%;background:rgba(0,0,0,0.14);pointer-events:none;"></div>
+</section>
+
+<script>
+/* ================================================
+   SLIDE PRESENTATION CONTROLLER
+   ================================================ */
+class SlidePresentation {
+    constructor() {
+        this.slides = Array.from(document.querySelectorAll('.slide'));
+        this.total = this.slides.length;
+        this.current = 0;
+        this.touchStartY = 0;
+        this.progressBar = document.getElementById('progressBar');
+        this.navDotsEl = document.getElementById('navDots');
+        this.init();
+    }
+
+    init() {
+        this.buildDots();
+        this.observe();
+        this.bindKeyboard();
+        this.bindTouch();
+        this.bindWheel();
+    }
+
+    buildDots() {
+        this.slides.forEach((_, i) => {
+            const dot = document.createElement('li');
+            dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+            dot.setAttribute('aria-label', `Slide ${i + 1}`);
+            dot.addEventListener('click', () => this.go(i));
+            this.navDotsEl.appendChild(dot);
+        });
+    }
+
+    observe() {
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('visible');
+                    const idx = this.slides.indexOf(e.target);
+                    if (idx !== -1) {
+                        this.current = idx;
+                        this.updateProgress(idx);
+                        this.updateDots(idx);
+                    }
+                }
+            });
+        }, { threshold: 0.5 });
+        this.slides.forEach(s => io.observe(s));
+    }
+
+    bindKeyboard() {
+        document.addEventListener('keydown', e => {
+            if (e.target.getAttribute('contenteditable')) return;
+            switch (e.key) {
+                case 'ArrowDown': case 'ArrowRight': case ' ': case 'PageDown':
+                    e.preventDefault(); this.go(this.current + 1); break;
+                case 'ArrowUp': case 'ArrowLeft': case 'PageUp':
+                    e.preventDefault(); this.go(this.current - 1); break;
+                case 'Home': e.preventDefault(); this.go(0); break;
+                case 'End':  e.preventDefault(); this.go(this.total - 1); break;
+            }
+        });
+    }
+
+    bindTouch() {
+        document.addEventListener('touchstart', e => {
+            this.touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+        document.addEventListener('touchend', e => {
+            const delta = this.touchStartY - e.changedTouches[0].clientY;
+            if (Math.abs(delta) > 50) this.go(this.current + (delta > 0 ? 1 : -1));
+        }, { passive: true });
+    }
+
+    bindWheel() {
+        let lock = false;
+        document.addEventListener('wheel', e => {
+            e.preventDefault();
+            if (lock) return;
+            this.go(this.current + (e.deltaY > 0 ? 1 : -1));
+            lock = true;
+            setTimeout(() => { lock = false; }, 800);
+        }, { passive: false });
+    }
+
+    go(index) {
+        const i = Math.max(0, Math.min(this.total - 1, index));
+        if (i === this.current) return;
+        this.slides[i].scrollIntoView({ behavior: 'smooth' });
+    }
+
+    updateProgress(i) {
+        const pct = this.total > 1 ? (i / (this.total - 1)) * 100 : 100;
+        this.progressBar.style.width = pct + '%';
+    }
+
+    updateDots(i) {
+        this.navDotsEl.querySelectorAll('.nav-dot').forEach((d, j) => {
+            d.classList.toggle('active', j === i);
+        });
+    }
+}
+
+/* ================================================
+   INLINE EDITOR
+   ================================================ */
+class InlineEditor {
+    constructor() {
+        this.isActive = false;
+        this.toggle = document.getElementById('editToggle');
+        this.hotzone = document.getElementById('editHotzone');
+        this.banner = document.getElementById('editBanner');
+        this.hideTimer = null;
+        this.editables = [];
+        this.setupHotzone();
+        this.setupKeyboard();
+        this.loadSaved();
+        this.toggle.addEventListener('click', () => this.flip());
+    }
+
+    setupHotzone() {
+        const { hotzone, toggle } = this;
+        const show = () => { clearTimeout(this.hideTimer); toggle.classList.add('show'); };
+        const hide = () => {
+            this.hideTimer = setTimeout(() => {
+                if (!this.isActive) toggle.classList.remove('show');
+            }, 400);
+        };
+        hotzone.addEventListener('mouseenter', show);
+        hotzone.addEventListener('mouseleave', hide);
+        hotzone.addEventListener('click', () => this.flip());
+        toggle.addEventListener('mouseenter', show);
+        toggle.addEventListener('mouseleave', hide);
+    }
+
+    setupKeyboard() {
+        document.addEventListener('keydown', e => {
+            if ((e.key === 'e' || e.key === 'E') && !e.target.getAttribute('contenteditable')) {
+                this.flip();
+            }
+            if ((e.key === 's' || e.key === 'S') && (e.ctrlKey || e.metaKey)) {
+                e.preventDefault();
+                this.save();
+            }
+        });
+    }
+
+    flip() {
+        this.isActive = !this.isActive;
+        this.toggle.classList.toggle('active', this.isActive);
+        this.toggle.textContent = this.isActive ? '✕ SAIR' : '✏ EDITAR';
+        this.banner.classList.toggle('show', this.isActive);
+        if (this.isActive) {
+            this.toggle.classList.add('show');
+            this.enable();
+        } else {
+            this.disable();
+            this.save();
+        }
+    }
+
+    enable() {
+        const sel = 'h1,h2,h3,h4,p,.t-name,.t-desc,.body,.pain-label,.st-title,.st-cmd,.ct,.cs,.li,.org-tag,.date-tag,.q-tool,.q-desc,.rt-name,.col-desc,.fdesc,.ei-desc';
+        this.editables = Array.from(document.querySelectorAll(sel));
+        this.editables.forEach(el => {
+            el.setAttribute('contenteditable', 'true');
+            el.setAttribute('spellcheck', 'false');
+        });
+    }
+
+    disable() {
+        this.editables.forEach(el => el.removeAttribute('contenteditable'));
+        this.editables = [];
+    }
+
+    save() {
+        const data = {};
+        document.querySelectorAll('.slide').forEach((s, i) => { data['s' + i] = s.innerHTML; });
+        localStorage.setItem('greens-pitch-deck', JSON.stringify(data));
+        const prev = this.banner.textContent;
+        this.banner.textContent = '✓ SALVO';
+        setTimeout(() => {
+            if (this.isActive) this.banner.textContent = 'MODO EDIÇÃO · Clique em qualquer texto · Ctrl+S salva · E sai';
+        }, 1200);
+    }
+
+    loadSaved() {
+        try {
+            const raw = localStorage.getItem('greens-pitch-deck');
+            if (!raw) return;
+            const data = JSON.parse(raw);
+            document.querySelectorAll('.slide').forEach((s, i) => {
+                if (data['s' + i]) s.innerHTML = data['s' + i];
+            });
+        } catch (_) {}
+    }
+}
+
+/* ================================================
+   BOOT
+   ================================================ */
+const presentation = new SlidePresentation();
+const editor = new InlineEditor();
+</script>
+</body>
+</html>
