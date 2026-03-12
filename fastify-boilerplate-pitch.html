@@ -258,8 +258,67 @@
         .s-arch .farrow { font-family: var(--font-mono); font-size: var(--small-size); color: var(--gray-400); }
         .s-arch .fdesc { font-family: var(--font-body); font-size: var(--small-size); color: var(--gray-600); flex: 1; }
 
+        /* === SLIDE 3 — ZONAS CLEAN ARCHITECTURE === */
+        .s-arch .flow-zone {
+            display: flex; flex-direction: column;
+            gap: clamp(0.2rem, 0.5vh, 0.5rem);
+            padding-left: clamp(0.5rem, 1vw, 1rem);
+            border-left: 2px solid transparent;
+        }
+        .s-arch .flow-zone.zone-main { border-left-color: var(--red); }
+        .s-arch .flow-zone.zone-core { border-left-color: var(--black); }
+        .s-arch .flow-zone.zone-infra { border-left-color: var(--gray-400); }
+        .s-arch .zone-header { display: flex; align-items: center; gap: 0.4em; padding-bottom: 0.18em; }
+        .s-arch .zh-path { font-family: var(--font-mono); font-size: var(--small-size); font-weight: 700; }
+        .s-arch .zh-sep { font-family: var(--font-mono); font-size: var(--small-size); opacity: 0.35; }
+        .s-arch .zh-name { font-family: var(--font-mono); font-size: var(--small-size); opacity: 0.5; text-transform: uppercase; letter-spacing: 0.06em; }
+        .s-arch .flow-zone.zone-main .zh-path { color: var(--red); }
+        .s-arch .flow-zone.zone-core .zh-path { color: var(--black); }
+        .s-arch .flow-zone.zone-infra .zh-path { color: var(--gray-600); }
+        .s-arch .zone-boundary {
+            font-family: var(--font-mono); font-size: var(--small-size);
+            color: var(--gray-400); letter-spacing: 0.05em;
+            padding: clamp(0.1rem, 0.28vh, 0.28rem) 0;
+            border-top: 1px dashed rgba(0,0,0,0.13);
+            border-bottom: 1px dashed rgba(0,0,0,0.13);
+            margin: clamp(0.08rem, 0.18vh, 0.18rem) 0;
+        }
+
         /* ================================================
-           SLIDE 4 — STACK
+           SLIDE 4 — AGNÓSTICO POR DESIGN
+           ================================================ */
+        .s-agnostic .ag-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: clamp(0.6rem, 1.5vw, 1.5rem); margin-top: var(--content-gap);
+        }
+        .s-agnostic .ag-col {
+            border: 1px solid rgba(255,255,255,0.07);
+            padding: clamp(0.7rem, 1.3vw, 1.3rem);
+            display: flex; flex-direction: column; gap: 0.35em;
+        }
+        .s-agnostic .ag-role { font-family: var(--font-mono); font-size: var(--small-size); color: var(--red); letter-spacing: 0.08em; text-transform: uppercase; }
+        .s-agnostic .ag-name { font-family: var(--font-display); font-size: clamp(0.82rem, 1.55vw, 1.25rem); font-weight: 800; color: var(--white); }
+        .s-agnostic .ag-arrow { font-family: var(--font-mono); font-size: var(--small-size); color: var(--gray-400); margin: 0.08em 0; }
+        .s-agnostic .ag-impact {
+            font-family: var(--font-mono); font-size: var(--small-size);
+            padding: 0.2em 0.5em; align-self: flex-start; margin-top: 0.2em; letter-spacing: 0.04em;
+        }
+        .s-agnostic .ag-impact.hi { background: var(--red); color: var(--white); }
+        .s-agnostic .ag-impact.lo { color: var(--gray-400); }
+        .s-agnostic .core-banner {
+            margin-top: var(--content-gap);
+            padding: clamp(0.6rem, 1.2vw, 1.2rem);
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-left: 3px solid var(--red);
+            display: flex; align-items: baseline; gap: 1em; flex-wrap: wrap;
+        }
+        .s-agnostic .cb-label { font-family: var(--font-mono); font-size: var(--small-size); color: var(--red); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+        .s-agnostic .cb-text { font-family: var(--font-display); font-size: clamp(0.82rem, 1.5vw, 1.15rem); font-weight: 700; color: var(--white); }
+        .s-agnostic .arch-ref { font-family: var(--font-mono); font-size: var(--small-size); color: rgba(255,255,255,0.25); letter-spacing: 0.05em; margin-top: var(--element-gap); }
+
+        /* ================================================
+           SLIDE 5 — STACK
            ================================================ */
         .s-stack .grid {
             display: grid; grid-template-columns: repeat(3, 1fr);
@@ -296,6 +355,10 @@
         }
         .s-struct .col-items li::before { content: '→'; position: absolute; left: 0; color: var(--red); }
         .s-struct .col-desc { font-family: var(--font-body); font-size: var(--small-size); color: var(--gray-600); line-height: 1.5; margin-top: 0.4em; }
+        .s-struct .folder-link { color: inherit; text-decoration: none; transition: color 0.2s; }
+        .s-struct .folder-link::after { content: ' ↗'; font-size: 0.72em; opacity: 0; transition: opacity 0.2s; }
+        .s-struct .folder-link:hover { color: var(--red); }
+        .s-struct .folder-link:hover::after { opacity: 0.55; }
 
         /* ================================================
            SLIDE 6 — EITHER PATTERN
@@ -497,15 +560,15 @@
         <div class="right">
             <h2 class="h2 reveal" style="color:var(--white);">Por que precisamos<br>de um boilerplate?</h2>
             <div class="pain reveal" style="transition-delay:0.12s">
-                <span class="pain-label">problema 01</span>
+                <span class="pain-label">motivo 01</span>
                 <p class="body" style="color:rgba(255,255,255,0.78);">Projetos sem padrão geram inconsistências entre times e dificultam o onboarding de novos devs.</p>
             </div>
             <div class="pain reveal" style="transition-delay:0.22s">
-                <span class="pain-label">problema 02</span>
+                <span class="pain-label">motivo 02</span>
                 <p class="body" style="color:rgba(255,255,255,0.78);">Setup repetitivo a cada novo serviço: lint, CI, testes, segurança e Docker configurados do zero toda vez.</p>
             </div>
             <div class="pain reveal" style="transition-delay:0.32s">
-                <span class="pain-label">problema 03</span>
+                <span class="pain-label">motivo 03</span>
                 <p class="body" style="color:rgba(255,255,255,0.78);">Boas práticas de segurança, error handling e conventional commits ficam de fora nos projetos "rápidos".</p>
             </div>
         </div>
@@ -520,49 +583,99 @@
     <div class="slide-content">
         <div class="tag tag-black reveal">02 · ARQUITETURA</div>
         <h2 class="h2 reveal" style="color:var(--black);margin-top:0.45em;">Fluxo de camadas</h2>
-        <p class="body reveal" style="color:var(--gray-600);max-width:58ch;">Separação pragmática sem a complexidade do DDD. Cada camada tem uma responsabilidade clara e não ultrapassa seus limites.</p>
+        <p class="body reveal" style="color:var(--gray-600);max-width:58ch;">Clean Architecture aplicado: dependências sempre apontam para o centro. O <code style="font-family:var(--font-mono);font-size:0.88em;color:var(--red);">/core</code> não conhece framework, runtime ou banco — cada camada tem uma única responsabilidade.</p>
         <div class="flow reveal" style="transition-delay:0.18s">
             <div class="flow-step">
                 <div class="fbox fbox-red">CLIENT</div>
                 <span class="farrow">──▶</span>
                 <span class="fdesc">Requisição HTTP chega ao servidor Fastify</span>
             </div>
-            <div class="flow-step">
-                <div class="fbox fbox-dark">ROUTE</div>
-                <span class="farrow">──▶</span>
-                <span class="fdesc">Mapeamento de endpoint + validação Zod na entrada</span>
+            <div class="flow-zone zone-main">
+                <div class="zone-header"><span class="zh-path">/main</span><span class="zh-sep">·</span><span class="zh-name">Interface Adapters</span></div>
+                <div class="flow-step">
+                    <div class="fbox fbox-dark">ROUTE</div>
+                    <span class="farrow">──▶</span>
+                    <span class="fdesc">Mapeamento de endpoint + validação Zod na entrada</span>
+                </div>
+                <div class="flow-step">
+                    <div class="fbox fbox-light">HANDLER</div>
+                    <span class="farrow">──▶</span>
+                    <span class="fdesc">Orquestra a requisição e formata a resposta HTTP</span>
+                </div>
             </div>
-            <div class="flow-step">
-                <div class="fbox fbox-light">HANDLER</div>
-                <span class="farrow">──▶</span>
-                <span class="fdesc">Orquestra a requisição e formata a resposta HTTP</span>
+            <div class="zone-boundary">↕ dependências apontam para dentro · fronteira DI</div>
+            <div class="flow-zone zone-core">
+                <div class="zone-header"><span class="zh-path">/core</span><span class="zh-sep">·</span><span class="zh-name">Use Cases + Entities</span></div>
+                <div class="flow-step">
+                    <div class="fbox fbox-dark">SERVICE</div>
+                    <span class="farrow">──▶</span>
+                    <span class="fdesc">Lógica de negócio — retorna <code style="font-family:var(--font-mono);font-size:0.88em;background:rgba(0,0,0,0.07);padding:0.08em 0.35em;">Either&lt;AppError, T&gt;</code></span>
+                </div>
             </div>
-            <div class="flow-step">
-                <div class="fbox fbox-dark">SERVICE</div>
-                <span class="farrow">──▶</span>
-                <span class="fdesc">Lógica de negócio — retorna <code style="font-family:var(--font-mono);font-size:0.88em;background:rgba(0,0,0,0.07);padding:0.08em 0.35em;">Either&lt;AppError, T&gt;</code></span>
-            </div>
-            <div class="flow-step">
-                <div class="fbox fbox-light">REPOSITORY</div>
-                <span class="farrow">──▶</span>
-                <span class="fdesc">Acesso ao banco via Knex — zero lógica de negócio</span>
-            </div>
-            <div class="flow-step">
-                <div class="fbox fbox-red">POSTGRESQL</div>
-                <span class="farrow">──▶</span>
-                <span class="fdesc">Persistência · versão 16+ · migrations controladas</span>
+            <div class="flow-zone zone-infra">
+                <div class="zone-header"><span class="zh-path">/infra</span><span class="zh-sep">·</span><span class="zh-name">Frameworks &amp; Drivers</span></div>
+                <div class="flow-step">
+                    <div class="fbox fbox-light">REPOSITORY</div>
+                    <span class="farrow">──▶</span>
+                    <span class="fdesc">Acesso ao banco via Knex — zero lógica de negócio</span>
+                </div>
+                <div class="flow-step">
+                    <div class="fbox fbox-red">POSTGRESQL</div>
+                    <span class="farrow">──▶</span>
+                    <span class="fdesc">Persistência · versão 16+ · migrations controladas</span>
+                </div>
             </div>
         </div>
     </div>
-    <span class="slide-num" style="color:var(--black);">03 / 11</span>
+    <span class="slide-num" style="color:var(--black);">03 / 12</span>
 </section>
 
 <!-- ================================================
-     SLIDE 4 — STACK TECNOLÓGICA
+     SLIDE 4 — AGNÓSTICO POR DESIGN
      ================================================ -->
-<section class="slide s-stack grid-dark" data-slide="4" aria-label="Stack">
+<section class="slide s-agnostic grid-dark" data-slide="4" aria-label="Agnóstico por design">
     <div class="slide-content">
-        <div class="tag tag-red reveal">03 · STACK</div>
+        <div class="tag tag-red reveal">03 · AGNÓSTICO</div>
+        <h2 class="h2 reveal" style="color:var(--white);margin-top:0.45em;">Agnóstico por design</h2>
+        <p class="body reveal" style="color:rgba(255,255,255,0.6);max-width:62ch;">O <code style="font-family:var(--font-mono);font-size:0.88em;color:var(--red);">/core</code> não conhece framework, runtime ou banco. A substituição é cirúrgica — só a camada correspondente muda.</p>
+        <div class="ag-grid reveal" style="transition-delay:0.14s">
+            <div class="ag-col">
+                <div class="ag-role">RUNTIME</div>
+                <div class="ag-name">Bun</div>
+                <div class="ag-arrow">↕</div>
+                <div class="ag-name">Node.js ≥22</div>
+                <div class="ag-impact lo">zero mudança no código</div>
+            </div>
+            <div class="ag-col">
+                <div class="ag-role">FRAMEWORK</div>
+                <div class="ag-name">Fastify</div>
+                <div class="ag-arrow">↕</div>
+                <div class="ag-name">Hono</div>
+                <div class="ag-impact hi">só /main muda</div>
+            </div>
+            <div class="ag-col">
+                <div class="ag-role">DATABASE</div>
+                <div class="ag-name">PostgreSQL</div>
+                <div class="ag-arrow">↕</div>
+                <div class="ag-name">MySQL</div>
+                <div class="ag-impact hi">só /infra muda</div>
+            </div>
+        </div>
+        <div class="core-banner reveal" style="transition-delay:0.24s">
+            <span class="cb-label">/core</span>
+            <span class="cb-text">permanece intacto em qualquer substituição — é o contrato, não a implementação</span>
+        </div>
+        <p class="arch-ref reveal" style="transition-delay:0.3s">CLEAN ARCHITECTURE · Robert C. Martin — dependências sempre apontam para o centro</p>
+    </div>
+    <span class="slide-num">04 / 12</span>
+</section>
+
+<!-- ================================================
+     SLIDE 5 — STACK TECNOLÓGICA
+     ================================================ -->
+<section class="slide s-stack grid-dark" data-slide="5" aria-label="Stack">
+    <div class="slide-content">
+        <div class="tag tag-red reveal">04 · STACK</div>
         <h2 class="h2 reveal" style="color:var(--white);margin-top:0.45em;">Tecnologias escolhidas</h2>
         <div class="grid reveal" style="transition-delay:0.14s">
             <div class="tech">
@@ -597,59 +710,58 @@
             </div>
         </div>
     </div>
-    <span class="slide-num">04 / 11</span>
+    <span class="slide-num">05 / 12</span>
 </section>
 
 <!-- ================================================
      SLIDE 5 — ESTRUTURA DE PASTAS
      ================================================ -->
-<section class="slide s-struct grid-light" data-slide="5" aria-label="Estrutura">
+<section class="slide s-struct grid-light" data-slide="6" aria-label="Estrutura">
     <div class="slide-content">
-        <div class="tag tag-black reveal">04 · ESTRUTURA</div>
+        <div class="tag tag-black reveal">05 · ESTRUTURA</div>
         <h2 class="h2 reveal" style="color:var(--black);margin-top:0.45em;">Organização do código</h2>
         <p class="body reveal" style="color:var(--gray-600);max-width:55ch;">Três módulos de alto nível com responsabilidades bem definidas. Sem cross-contamination entre camadas.</p>
         <div class="cols reveal" style="transition-delay:0.18s">
             <div class="col">
                 <div class="col-head">src/core/</div>
                 <ul class="col-items">
-                    <li>errors/</li>
-                    <li>services/</li>
-                    <li>repositories/</li>
-                    <li>types/</li>
+                    <li><a class="folder-link" href="https://github.com/Greens-Organization/fastify-boilerplate/tree/main/src/core/errors" target="_blank" rel="noopener">errors/</a></li>
+                    <li><a class="folder-link" href="https://github.com/Greens-Organization/fastify-boilerplate/tree/main/src/core/repositories" target="_blank" rel="noopener">repositories/</a></li>
+                    <li><a class="folder-link" href="https://github.com/Greens-Organization/fastify-boilerplate/tree/main/src/core/services" target="_blank" rel="noopener">services/</a></li>
+                    <li><a class="folder-link" href="https://github.com/Greens-Organization/fastify-boilerplate/tree/main/src/core/utils" target="_blank" rel="noopener">utils/</a></li>
                 </ul>
                 <p class="col-desc">Lógica de domínio pura. Sem dependências de framework ou infra.</p>
             </div>
             <div class="col">
                 <div class="col-head">src/infra/</div>
                 <ul class="col-items">
-                    <li>database/</li>
-                    <li>logging/</li>
-                    <li>providers/</li>
+                    <li><a class="folder-link" href="https://github.com/Greens-Organization/fastify-boilerplate/tree/main/src/infra/common" target="_blank" rel="noopener">common/</a></li>
+                    <li><a class="folder-link" href="https://github.com/Greens-Organization/fastify-boilerplate/tree/main/src/infra/db" target="_blank" rel="noopener">db/</a></li>
+                    <li><a class="folder-link" href="https://github.com/Greens-Organization/fastify-boilerplate/tree/main/src/infra/observability" target="_blank" rel="noopener">observability/</a></li>
                 </ul>
-                <p class="col-desc">Implementações concretas. Knex, Pino e demais integrações externas.</p>
+                <p class="col-desc">Implementações concretas. Knex, Pino, OpenTelemetry e integrações externas.</p>
             </div>
             <div class="col">
                 <div class="col-head">src/main/</div>
                 <ul class="col-items">
-                    <li>routes/</li>
-                    <li>handlers/</li>
-                    <li>middleware/</li>
-                    <li>bootstrap.ts</li>
+                    <li><a class="folder-link" href="https://github.com/Greens-Organization/fastify-boilerplate/tree/main/src/main/infra" target="_blank" rel="noopener">infra/</a></li>
+                    <li><a class="folder-link" href="https://github.com/Greens-Organization/fastify-boilerplate/tree/main/src/main/routes/public" target="_blank" rel="noopener">routes/public/</a></li>
+                    <li><a class="folder-link" href="https://github.com/Greens-Organization/fastify-boilerplate/tree/main/src/main/routes/v1" target="_blank" rel="noopener">routes/v1/</a></li>
                 </ul>
-                <p class="col-desc">Ponto de entrada. Roteamento, middlewares e inicialização do servidor.</p>
+                <p class="col-desc">Ponto de entrada. DI wiring, roteamento e inicialização do servidor.</p>
             </div>
         </div>
     </div>
-    <span class="slide-num" style="color:var(--black);">05 / 11</span>
+    <span class="slide-num" style="color:var(--black);">06 / 12</span>
 </section>
 
 <!-- ================================================
      SLIDE 6 — EITHER PATTERN
      ================================================ -->
-<section class="slide s-either grid-dark" data-slide="6" aria-label="Either Pattern">
+<section class="slide s-either grid-dark" data-slide="7" aria-label="Either Pattern">
     <div class="inner">
         <div class="txt">
-            <div class="tag tag-red reveal">05 · ERRORS</div>
+            <div class="tag tag-red reveal">06 · ERRORS</div>
             <h2 class="h2 reveal" style="color:var(--white);margin-top:0.45em;">Erros como<br>valores tipados</h2>
             <p class="body reveal" style="color:rgba(255,255,255,0.6);margin-top:0.4em;">
                 Sem <code style="font-family:var(--font-mono);font-size:0.88em;color:var(--red);">try/catch</code> espalhados pelo código. O tipo de retorno força o tratamento do erro em todo call site.
@@ -668,7 +780,7 @@
 
   <span class="kw">const</span> exists = <span class="kw">await</span> repo.<span class="fn">findByEmail</span>(data.email)
   <span class="kw">if</span> (exists) {
-    <span class="kw">return</span> <span class="fn">left</span>(<span class="kw">new</span> <span class="tp">AppError</span>(<span class="st">'EMAIL_TAKEN'</span>, <span class="nu">409</span>))
+    <span class="kw">return</span> <span class="fn">left</span>(<span class="kw">new</span> <span class="tp">AppError</span>(<span class="st">'CONFLICT'</span>, <span class="st">'Email já em uso'</span>))
   }
 
   <span class="kw">const</span> user = <span class="kw">await</span> repo.<span class="fn">create</span>(data)
@@ -682,15 +794,15 @@
     .<span class="fn">send</span>(result.left.<span class="fn">toJSON</span>())
 }</div>
     </div>
-    <span class="slide-num">06 / 11</span>
+    <span class="slide-num">07 / 12</span>
 </section>
 
 <!-- ================================================
      SLIDE 7 — QUALIDADE E SEGURANÇA
      ================================================ -->
-<section class="slide s-quality grid-light" data-slide="7" aria-label="Qualidade">
+<section class="slide s-quality grid-light" data-slide="8" aria-label="Qualidade">
     <div class="slide-content">
-        <div class="tag tag-black reveal">06 · QUALIDADE</div>
+        <div class="tag tag-black reveal">07 · QUALIDADE</div>
         <h2 class="h2 reveal" style="color:var(--black);margin-top:0.45em;">Guardrails automáticos</h2>
         <div class="qgrid reveal" style="transition-delay:0.14s">
             <div class="qitem">
@@ -715,16 +827,16 @@
             </div>
         </div>
     </div>
-    <span class="slide-num" style="color:var(--black);">07 / 11</span>
+    <span class="slide-num" style="color:var(--black);">08 / 12</span>
 </section>
 
 <!-- ================================================
      SLIDE 8 — DUAL RUNTIME
      ================================================ -->
-<section class="slide s-rt grid-dark" data-slide="8" aria-label="Dual Runtime">
+<section class="slide s-rt grid-dark" data-slide="9" aria-label="Dual Runtime">
     <div class="inner">
         <div class="rt-intro">
-            <div class="tag tag-red reveal">07 · DEPLOY</div>
+            <div class="tag tag-red reveal">08 · DEPLOY</div>
             <h2 class="h2 reveal" style="color:var(--white);margin-top:0.45em;">Dual Runtime<br>Support</h2>
             <p class="body reveal" style="color:rgba(255,255,255,0.58);margin-top:0.4em;">
                 Escolha o runtime que faz mais sentido pro ambiente. O código-fonte é idêntico nos dois casos.
@@ -757,15 +869,15 @@
             </div>
         </div>
     </div>
-    <span class="slide-num">08 / 11</span>
+    <span class="slide-num">09 / 12</span>
 </section>
 
 <!-- ================================================
      SLIDE 9 — CI/CD E GIT FLOW
      ================================================ -->
-<section class="slide s-cicd grid-light" data-slide="9" aria-label="CI/CD">
+<section class="slide s-cicd grid-light" data-slide="10" aria-label="CI/CD">
     <div class="slide-content">
-        <div class="tag tag-black reveal">08 · FLUXO</div>
+        <div class="tag tag-black reveal">09 · FLUXO</div>
         <h2 class="h2 reveal" style="color:var(--black);margin-top:0.45em;">Pipeline & Git Flow</h2>
         <div class="pipeline reveal" style="transition-delay:0.14s">
             <p class="body" style="color:var(--gray-600);margin-bottom:var(--element-gap);">Toda mudança passa por duas camadas de verificação automática:</p>
@@ -812,15 +924,15 @@
             </div>
         </div>
     </div>
-    <span class="slide-num" style="color:var(--black);">09 / 11</span>
+    <span class="slide-num" style="color:var(--black);">10 / 12</span>
 </section>
 
 <!-- ================================================
      SLIDE 10 — COMO COMEÇAR
      ================================================ -->
-<section class="slide s-start grid-dark" data-slide="10" aria-label="Como começar">
+<section class="slide s-start grid-dark" data-slide="11" aria-label="Como começar">
     <div class="slide-content">
-        <div class="tag tag-red reveal">09 · ADOÇÃO</div>
+        <div class="tag tag-red reveal">10 · ADOÇÃO</div>
         <h2 class="h2 reveal" style="color:var(--white);margin-top:0.45em;">Como começar hoje</h2>
         <div class="steps">
             <div class="step reveal" style="transition-delay:0.1s">
@@ -853,15 +965,15 @@
             </div>
         </div>
     </div>
-    <span class="slide-num">10 / 11</span>
+    <span class="slide-num">11 / 12</span>
 </section>
 
 <!-- ================================================
      SLIDE 11 — FECHAMENTO
      ================================================ -->
-<section class="slide s-close" data-slide="11" aria-label="Fechamento">
+<section class="slide s-close" data-slide="12" aria-label="Fechamento">
     <div class="slide-content">
-        <div class="tag tag-ghost reveal" style="margin-bottom:clamp(0.9rem,1.8vh,1.8rem);">10 · FIM</div>
+        <div class="tag tag-ghost reveal" style="margin-bottom:clamp(0.9rem,1.8vh,1.8rem);">11 · FIM</div>
         <h2 class="ct reveal">VAMOS<br>CONSTRUIR<br>MELHOR.</h2>
         <p class="cs reveal">Padronização, qualidade e velocidade — desde o primeiro commit.</p>
         <div class="cl reveal"></div>
