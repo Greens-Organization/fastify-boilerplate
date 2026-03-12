@@ -25,9 +25,9 @@
             --title-size: clamp(2.5rem, 8vw, 7rem);
             --h2-size: clamp(1.4rem, 3.8vw, 3.2rem);
             --h3-size: clamp(1rem, 2.3vw, 1.8rem);
-            --body-size: clamp(0.78rem, 1.35vw, 1.05rem);
-            --small-size: clamp(0.62rem, 0.95vw, 0.82rem);
-            --mono-size: clamp(0.65rem, 1.1vw, 0.92rem);
+            --body-size: clamp(1.1rem, 2.2vw, 1.84rem);
+            --small-size: clamp(0.72rem, 1.1vw, 0.97rem);
+            --mono-size: clamp(0.78rem, 1.3vw, 1.08rem);
             --section-num: clamp(4rem, 11vw, 9rem);
             --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
             --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
@@ -81,7 +81,7 @@
             :root {
                 --slide-padding: clamp(0.5rem, 2vw, 1.2rem);
                 --content-gap: clamp(0.25rem, 0.8vw, 0.6rem);
-                --body-size: clamp(0.65rem, 1.1vw, 0.88rem);
+                --body-size: clamp(0.9rem, 1.5vw, 1.3rem);
             }
             .nav-dots, .decorative { display: none; }
         }
@@ -378,18 +378,51 @@
             color: var(--white); line-height: 1.75; overflow: hidden;
             white-space: pre;
         }
-        .kw { color: #ff7043; }
-        .tp { color: #80cbc4; }
-        .fn { color: #fff176; }
-        .cm { color: rgba(255,255,255,0.32); }
-        .st { color: #a5d6a7; }
-        .nu { color: #ce93d8; }
+        .kw { color: #ff9d4d; }
+        .tp { color: #7ecfff; }
+        .fn { color: #ffe066; }
+        .cm { color: rgba(255,255,255,0.58); }
+        .st { color: #ffcc80; }
+        .nu { color: #d4a8ff; }
         .s-either .blist { list-style: none; display: flex; flex-direction: column; gap: clamp(0.4rem, 0.9vh, 0.9rem); margin-top: var(--content-gap); }
         .s-either .blist li {
             font-family: var(--font-body); font-size: var(--body-size);
-            color: rgba(255,255,255,0.75); display: flex; gap: 0.7em; align-items: flex-start;
+            color: rgba(255,255,255,0.9); display: flex; gap: 0.7em; align-items: flex-start;
         }
         .s-either .blist li::before { content: '▸'; color: var(--red); flex-shrink: 0; margin-top: 0.1em; }
+
+        /* === EITHER — CAROUSEL === */
+        .s-either .code-carousel { display: flex; flex-direction: column; align-self: stretch; }
+        .s-either .tab-nav {
+            display: flex; border-bottom: 1px solid rgba(255,255,255,0.12); flex-shrink: 0;
+        }
+        .s-either .tab-btn {
+            font-family: var(--font-mono); font-size: var(--small-size);
+            font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
+            color: rgba(255,255,255,0.35); background: none;
+            border: none; border-bottom: 2px solid transparent;
+            padding: clamp(0.3rem, 0.6vh, 0.6rem) clamp(0.5rem, 1.1vw, 1.1rem);
+            cursor: pointer; transition: color 0.2s, border-color 0.2s, background 0.2s;
+            display: flex; align-items: center; gap: 0.4em;
+            margin-bottom: -1px;
+        }
+        .s-either .tab-btn:hover { color: rgba(255,255,255,0.72); background: rgba(255,255,255,0.03); }
+        .s-either .tab-btn.active { color: var(--white); border-bottom-color: var(--red); background: rgba(255,255,255,0.04); }
+        .s-either .tb-num { color: var(--red); font-size: 0.78em; }
+        .s-either .tab-btn.active .tb-num { color: var(--red); }
+        .s-either .tab-panels { flex: 1; min-height: 0; }
+        .s-either .tab-panel {
+            display: none;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-top: none;
+            border-left: 3px solid var(--red);
+            padding: clamp(0.8rem, 1.6vw, 1.6rem);
+            font-family: var(--font-mono); font-size: var(--mono-size);
+            color: var(--white); line-height: 1.75; overflow: hidden;
+            white-space: pre; height: 100%;
+        }
+        .s-either .tab-panel.active { display: block; }
 
         /* ================================================
            SLIDE 7 — QUALIDADE
@@ -637,7 +670,7 @@
     <div class="slide-content">
         <div class="tag tag-red reveal">03 · AGNÓSTICO</div>
         <h2 class="h2 reveal" style="color:var(--white);margin-top:0.45em;">Agnóstico por design</h2>
-        <p class="body reveal" style="color:rgba(255,255,255,0.6);max-width:62ch;">O <code style="font-family:var(--font-mono);font-size:0.88em;color:var(--red);">/core</code> não conhece framework, runtime ou banco. A substituição é cirúrgica — só a camada correspondente muda.</p>
+        <p class="body reveal" style="color:rgba(255,255,255,0.88);max-width:62ch;">O <code style="font-family:var(--font-mono);font-size:0.88em;color:var(--red);">/core</code> não conhece framework, runtime ou banco. A substituição é cirúrgica — só a camada correspondente muda.</p>
         <div class="ag-grid reveal" style="transition-delay:0.14s">
             <div class="ag-col">
                 <div class="ag-role">RUNTIME</div>
@@ -763,36 +796,104 @@
         <div class="txt">
             <div class="tag tag-red reveal">06 · ERRORS</div>
             <h2 class="h2 reveal" style="color:var(--white);margin-top:0.45em;">Erros como<br>valores tipados</h2>
-            <p class="body reveal" style="color:rgba(255,255,255,0.6);margin-top:0.4em;">
+            <p class="body reveal" style="color:rgba(255,255,255,0.88);margin-top:0.4em;">
                 Sem <code style="font-family:var(--font-mono);font-size:0.88em;color:var(--red);">try/catch</code> espalhados pelo código. O tipo de retorno força o tratamento do erro em todo call site.
             </p>
             <ul class="blist">
                 <li class="reveal" style="transition-delay:0.18s">Erro nunca passa despercebido — TypeScript exige tratamento</li>
-                <li class="reveal" style="transition-delay:0.26s">Mensagens padronizadas com <code style="font-family:var(--font-mono);font-size:0.88em;color:var(--red);">AppError</code></li>
+                <li class="reveal" style="transition-delay:0.26s">Mensagens padronizadas com <code style="font-family:var(--font-mono);font-size:0.88em;color:var(--red);">App Error</code></li>
                 <li class="reveal" style="transition-delay:0.34s">Handlers formatam a resposta HTTP a partir do tipo de erro</li>
                 <li class="reveal" style="transition-delay:0.42s">Totalmente testável sem mocking de exceções</li>
             </ul>
         </div>
-        <div class="code-block reveal" style="transition-delay:0.1s"><span class="cm">// Service retorna Either, nunca lança</span>
-<span class="kw">async function</span> <span class="fn">createUser</span>(
-  data: <span class="tp">CreateUserInput</span>
-): <span class="tp">Promise</span>&lt;<span class="tp">Either</span>&lt;<span class="tp">AppError</span>, <span class="tp">User</span>&gt;&gt; {
+        <div class="code-carousel reveal" style="transition-delay:0.1s">
+            <nav class="tab-nav" role="tablist" aria-label="Exemplos de código">
+                <button class="tab-btn active" role="tab" data-tab="0" aria-selected="true"><span class="tb-num">01</span>APP-ERROR</button>
+                <button class="tab-btn" role="tab" data-tab="1" aria-selected="false"><span class="tb-num">02</span>EITHER</button>
+                <button class="tab-btn" role="tab" data-tab="2" aria-selected="false"><span class="tb-num">03</span>SERVICE</button>
+                <button class="tab-btn" role="tab" data-tab="3" aria-selected="false"><span class="tb-num">04</span>HANDLER</button>
+            </nav>
+            <div class="tab-panels">
+                <div class="tab-panel active" role="tabpanel" data-panel="0"><span class="cm">// src/core/errors/index.ts — framework-agnostic</span>
+<span class="kw">export class</span> <span class="tp">AppError</span> <span class="kw">extends</span> <span class="tp">Error</span> {
+  <span class="kw">readonly</span> code:       <span class="tp">ErrorCode</span>
+  <span class="kw">readonly</span> statusCode: <span class="nu">number</span>
 
-  <span class="kw">const</span> exists = <span class="kw">await</span> repo.<span class="fn">findByEmail</span>(data.email)
-  <span class="kw">if</span> (exists) {
-    <span class="kw">return</span> <span class="fn">left</span>(<span class="kw">new</span> <span class="tp">AppError</span>(<span class="st">'CONFLICT'</span>, <span class="st">'Email já em uso'</span>))
+  <span class="fn">constructor</span>(code: <span class="tp">ErrorCode</span>, message: <span class="nu">string</span>) {
+    <span class="kw">super</span>(message)
+    <span class="kw">this</span>.code       = code
+    <span class="kw">this</span>.statusCode = <span class="fn">codeToStatus</span>(code)
   }
-
-  <span class="kw">const</span> user = <span class="kw">await</span> repo.<span class="fn">create</span>(data)
-  <span class="kw">return</span> <span class="fn">right</span>(user)
 }
 
-<span class="cm">// Handler trata o Either explicitamente</span>
-<span class="kw">if</span> (<span class="fn">isLeft</span>(result)) {
-  <span class="kw">return</span> reply
-    .<span class="fn">status</span>(result.left.status)
-    .<span class="fn">send</span>(result.left.<span class="fn">toJSON</span>())
+<span class="cm">// code → HTTP status, definido uma vez, reutilizado em todo lugar</span>
+<span class="kw">const</span> codeStatusMap: <span class="tp">Record</span>&lt;<span class="tp">ErrorCode</span>, <span class="nu">number</span>&gt; = {
+  NOT_FOUND:             <span class="nu">404</span>,
+  CONFLICT:              <span class="nu">409</span>,
+  UNAUTHORIZED:          <span class="nu">401</span>,
+  INTERNAL_SERVER_ERROR: <span class="nu">500</span>,
 }</div>
+                <div class="tab-panel" role="tabpanel" data-panel="1"><span class="cm">// src/core/errors/index.ts — o contrato Either</span>
+<span class="kw">export type</span> <span class="tp">Either</span>&lt;<span class="tp">L</span>, <span class="tp">R</span>&gt; =
+  | { success: <span class="nu">false</span>; error: <span class="tp">L</span> }
+  | { success: <span class="nu">true</span>;  data:  <span class="tp">R</span> }
+
+<span class="kw">export function</span> <span class="fn">left</span>&lt;<span class="tp">L</span>&gt;(error: <span class="tp">L</span>): <span class="tp">Either</span>&lt;<span class="tp">L</span>, <span class="nu">never</span>&gt; {
+  <span class="kw">return</span> { success: <span class="nu">false</span>, error }
+}
+
+<span class="kw">export function</span> <span class="fn">right</span>&lt;<span class="tp">R</span>&gt;(data: <span class="tp">R</span>): <span class="tp">Either</span>&lt;<span class="nu">never</span>, <span class="tp">R</span>&gt; {
+  <span class="kw">return</span> { success: <span class="nu">true</span>, data }
+}
+
+<span class="cm">// SchemaError estende AppError — erros de validação Zod</span>
+<span class="kw">export class</span> <span class="tp">SchemaError</span> <span class="kw">extends</span> <span class="tp">AppError</span> {
+  <span class="kw">static</span> <span class="fn">fromZod</span>(e: <span class="tp">ZodError</span>): <span class="tp">SchemaError</span> {
+    <span class="kw">const</span> msgs = e.issues.<span class="fn">map</span>(i =&gt; <span class="st">`</span><span class="fn">${</span>i.path.<span class="fn">join</span>(<span class="st">'.'</span>)<span class="fn">}</span><span class="st">: </span><span class="fn">${</span>i.message<span class="fn">}</span><span class="st">`</span>).<span class="fn">join</span>(<span class="st">';'</span>)
+    <span class="kw">return new</span> <span class="tp">SchemaError</span>(msgs)
+  }
+}</div>
+                <div class="tab-panel" role="tabpanel" data-panel="2"><span class="cm">// src/core/services/user/user-service.ts</span>
+<span class="kw">async</span> <span class="fn">createUser</span>(
+  input: <span class="tp">CreateUserInput</span>
+): <span class="tp">Promise</span>&lt;<span class="tp">Either</span>&lt;<span class="tp">AppError</span>, <span class="tp">User</span>&gt;&gt; {
+
+  <span class="kw">const</span> exists = <span class="kw">await this</span>.userRepository
+    .<span class="fn">findByEmail</span>(input.email)
+
+  <span class="kw">if</span> (exists) {
+    <span class="kw">return</span> <span class="fn">left</span>(<span class="kw">new</span> <span class="tp">AppError</span>(
+      <span class="st">'CONFLICT'</span>, <span class="st">'Email already in use'</span>
+    ))
+  }
+
+  <span class="kw">return</span> <span class="fn">right</span>(
+    <span class="kw">await this</span>.userRepository.<span class="fn">create</span>(input)
+  )
+}</div>
+                <div class="tab-panel" role="tabpanel" data-panel="3"><span class="cm">// src/main/routes/v1/user/index.ts — unwrap na rota</span>
+<span class="kw">function</span> <span class="fn">unwrap</span>&lt;<span class="tp">T</span>&gt;(result: <span class="tp">Either</span>&lt;<span class="nu">unknown</span>, <span class="tp">T</span>&gt;): <span class="tp">T</span> {
+  <span class="kw">if</span> (!result.success) <span class="kw">throw</span> result.error
+  <span class="kw">return</span> result.data
+}
+
+<span class="cm">// src/main/infra/error-handler.ts — captura central</span>
+<span class="kw">if</span> (error <span class="kw">instanceof</span> <span class="tp">AppError</span>) {
+  <span class="kw">return</span> reply.<span class="fn">status</span>(error.statusCode).<span class="fn">send</span>({
+    code:      error.code,
+    message:   error.message,
+    requestId: request.id,
+  })
+}
+
+<span class="kw">if</span> (error <span class="kw">instanceof</span> <span class="tp">ZodError</span>) {
+  <span class="kw">return</span> reply.<span class="fn">status</span>(<span class="nu">400</span>).<span class="fn">send</span>({
+    code:    <span class="st">'BAD_REQUEST'</span>,
+    message: <span class="tp">SchemaError</span>.<span class="fn">fromZod</span>(error).message,
+  })
+}</div>
+            </div>
+        </div>
     </div>
     <span class="slide-num">07 / 12</span>
 </section>
@@ -838,7 +939,7 @@
         <div class="rt-intro">
             <div class="tag tag-red reveal">08 · DEPLOY</div>
             <h2 class="h2 reveal" style="color:var(--white);margin-top:0.45em;">Dual Runtime<br>Support</h2>
-            <p class="body reveal" style="color:rgba(255,255,255,0.58);margin-top:0.4em;">
+            <p class="body reveal" style="color:rgba(255,255,255,0.88);margin-top:0.4em;">
                 Escolha o runtime que faz mais sentido pro ambiente. O código-fonte é idêntico nos dois casos.
             </p>
         </div>
@@ -1185,8 +1286,29 @@ class InlineEditor {
 }
 
 /* ================================================
+   CODE CAROUSEL
+   ================================================ */
+function initCarousels() {
+    document.querySelectorAll('.code-carousel').forEach(carousel => {
+        const tabs   = Array.from(carousel.querySelectorAll('.tab-btn'));
+        const panels = Array.from(carousel.querySelectorAll('.tab-panel'));
+
+        tabs.forEach((tab, i) => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+                panels.forEach(p => p.classList.remove('active'));
+                tab.classList.add('active');
+                tab.setAttribute('aria-selected', 'true');
+                panels[i].classList.add('active');
+            });
+        });
+    });
+}
+
+/* ================================================
    BOOT
    ================================================ */
+initCarousels();
 const presentation = new SlidePresentation();
 const editor = new InlineEditor();
 </script>
